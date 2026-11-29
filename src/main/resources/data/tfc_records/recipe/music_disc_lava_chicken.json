@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GEG",
+    "EDE",
+    "GEG"
+  ],
+  "key": {
+    "G": {
+      "item": "tfc:powder/ruby"
+    },
+    "E": {
+      "item": "minecraft:feather"
+    },
+    "D": {
+      "item": "tfc:blank_disc"
+    }
+  },
+  "result": {
+    "id": "tfc_records:music_disc_lava_chicken",
+    "count": 1
+  }
+}

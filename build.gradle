@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.139'
+}
+version = '1.0.1'
+group = 'dev.lynx.tfcrecords'
+base.archivesName = 'tfc-records-backport-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+sourceSets { gameTest { compileClasspath += sourceSets.main.output } }
+neoForge {
+    version = '21.1.234'
+    addModdingDependenciesTo sourceSets.gameTest
+    runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft'
+            jvmArguments.addAll '-Xmx1400m', '-XX:ActiveProcessorCount=3'
+        }
+    }
+    mods { tfc_records { sourceSet sourceSets.main; sourceSet sourceSets.gameTest } }
+}
+// Resolve licensed media from the player's installation, never from a mirror.
+def media = layout.buildDirectory.dir('generated/record-media')
+tasks.register('importRecordMedia', Exec) {
+    commandLine 'python3', 'tools/import_media.py', media.get().asFile
+    outputs.dir media
+    // Revalidate the source client's catalogue and asset hashes on each build.
+    outputs.upToDateWhen { false }
+}
+sourceSets.main.resources.srcDir(tasks.named('importRecordMedia'))

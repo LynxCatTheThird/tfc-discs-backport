@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved; original game media belong to their respective owners"
+[[mods]]
+modId = "tfc_records"
+version = "1.0.1"
+displayName = "TFC: Records Backport"
+description = "Four later jukebox records, crafted with TerraFirmaCraft gems and minerals."
+[[dependencies.tfc_records]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.tfc_records]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.234,21.2)"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.tfc_records]]
+modId = "tfc"
+type = "required"
+versionRange = "[4.2.16,5)"
+ordering = "AFTER"
+side = "BOTH"

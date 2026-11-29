@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "All Rights Reserved; original game media belong to their respective owners"
+license = "MIT (project code). Original game media belong to their respective owners."
 [[mods]]
 modId = "tfc_records"
 version = "1.0.1"

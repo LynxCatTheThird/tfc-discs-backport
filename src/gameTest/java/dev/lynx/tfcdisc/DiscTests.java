@@ -1,4 +1,4 @@
-package dev.lynx.tfcrecords;
+package dev.lynx.tfcdisc;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder
 @PrefixGameTestTemplate(false)
-public class RecordTests {
+public class DiscTests {
     @GameTest(template = "igloo/top")
     public static void tears(GameTestHelper t) { check(t, "tears", "sapphire", "tfc:powder/salt", 10); }
     @GameTest(template = "igloo/top")
@@ -38,19 +38,22 @@ public class RecordTests {
         var d = item("tfc:blank_disc");
         var grid = CraftingInput.of(3, 3, List.of(g,e,g, e,d,e, g,e,g));
         var recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow();
-        var record = recipe.value().assemble(grid, level.registryAccess());
-        test.assertTrue(record.getCount() == 1 && record.is(item("tfc_records:music_disc_" + song).getItem()), "Wrong recipe output");
-        test.assertTrue(record.getRarity() == Rarity.RARE, "Disc should have rare (aqua) rarity");
+        var disc = recipe.value().assemble(grid, level.registryAccess());
+        test.assertTrue(disc.getCount() == 1 && disc.is(item("tfc_disc:music_disc_" + song).getItem()), "Wrong recipe output");
+        test.assertTrue(disc.is(item("tfc_records:music_disc_" + song).getItem()), "Legacy item ID did not resolve");
+        var songs = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.JUKEBOX_SONG);
+        test.assertTrue(songs.getOptional(ResourceLocation.parse("tfc_records:" + song)).isPresent(), "Legacy song ID did not resolve");
+        test.assertTrue(disc.getRarity() == Rarity.RARE, "Disc should have rare (aqua) rarity");
         var pos = new BlockPos(2, 1, 2);
         test.setBlock(pos, Blocks.JUKEBOX);
         JukeboxBlockEntity box = test.getBlockEntity(pos);
-        test.assertTrue(box.canPlaceItem(0, record), "Record rejected");
-        box.setTheItem(record);
+        test.assertTrue(box.canPlaceItem(0, disc), "Disc rejected");
+        box.setTheItem(disc);
         var player = box.getSongPlayer();
         test.assertTrue(player.isPlaying() && box.getComparatorOutput() == signal, "Playback or comparator mismatch");
         var sound = player.getSong().soundEvent().value().getLocation().toString();
-        test.assertTrue(sound.equals("tfc_records:music_disc." + song), "Wrong sound: " + sound);
-        test.assertTrue(box.removeTheItem().is(record.getItem()) && !player.isPlaying(), "Removal did not stop the song");
+        test.assertTrue(sound.equals("tfc_disc:music_disc." + song), "Wrong sound: " + sound);
+        test.assertTrue(box.removeTheItem().is(disc.getItem()) && !player.isPlaying(), "Removal did not stop the song");
         test.succeed();
     }
 }

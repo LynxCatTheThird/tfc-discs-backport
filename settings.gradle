@@ -1,2 +1,2 @@
 pluginManagement { repositories { gradlePluginPortal() } }
-rootProject.name = 'tfc-records-backport'
+rootProject.name = 'tfc-disc-backport'

@@ -14,7 +14,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "tfc_records:music_disc_bounce"
+        "recipe": "tfc_disc:music_disc_bounce"
       }
     }
   },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "tfc_records:music_disc_bounce"
+      "tfc_disc:music_disc_bounce"
     ]
   }
 }

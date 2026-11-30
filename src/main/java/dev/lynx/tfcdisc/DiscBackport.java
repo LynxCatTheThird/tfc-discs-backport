@@ -1,4 +1,4 @@
-package dev.lynx.tfcrecords;
+package dev.lynx.tfcdisc;
 
 import java.util.List;
 import net.minecraft.core.registries.Registries;
@@ -13,21 +13,23 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@Mod(RecordsBackport.ID)
-public final class RecordsBackport {
-    static final String ID = "tfc_records";
+@Mod(DiscBackport.ID)
+public final class DiscBackport {
+    static final String ID = "tfc_disc";
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
 
-    public RecordsBackport(IEventBus bus) {
+    public DiscBackport(IEventBus bus) {
         for (String song : List.of("tears", "lava_chicken", "bounce", "flurry")) {
             var key = ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(ID, song));
             SOUNDS.register("music_disc." + song, SoundEvent::createVariableRangeEvent);
-            ITEMS.registerSimpleItem("music_disc_" + song, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(key));
+            String itemPath = "music_disc_" + song;
+            ITEMS.addAlias(ResourceLocation.fromNamespaceAndPath("tfc_records", itemPath), ResourceLocation.fromNamespaceAndPath(ID, itemPath));
+            ITEMS.registerSimpleItem(itemPath, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(key));
         }
         ITEMS.register(bus);
         SOUNDS.register(bus);
-        bus.addListener(RecordsBackport::addToTab);
+        bus.addListener(DiscBackport::addToTab);
     }
 
     private static void addToTab(BuildCreativeModeTabContentsEvent event) {

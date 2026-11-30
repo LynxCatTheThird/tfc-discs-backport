@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "tfc_records:music_disc_tears",
-    "tfc_records:music_disc_lava_chicken",
-    "tfc_records:music_disc_bounce",
-    "tfc_records:music_disc_flurry"
+    "tfc_disc:music_disc_tears",
+    "tfc_disc:music_disc_lava_chicken",
+    "tfc_disc:music_disc_bounce",
+    "tfc_disc:music_disc_flurry"
   ]
 }

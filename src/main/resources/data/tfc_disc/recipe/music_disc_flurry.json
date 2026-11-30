@@ -8,17 +8,17 @@
   ],
   "key": {
     "G": {
-      "item": "tfc:powder/sapphire"
+      "item": "tfc:powder/diamond"
     },
     "E": {
-      "item": "tfc:powder/salt"
+      "item": "tfc:powder/native_silver"
     },
     "D": {
       "item": "tfc:blank_disc"
     }
   },
   "result": {
-    "id": "tfc_records:music_disc_tears",
+    "id": "tfc_disc:music_disc_flurry",
     "count": 1
   }
 }

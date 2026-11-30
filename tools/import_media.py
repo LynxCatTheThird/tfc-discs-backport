@@ -1,4 +1,4 @@
-"""Import only the four records from a locally installed PrismLauncher client."""
+"""Import only the four discs from a locally installed PrismLauncher client."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 SONGS = {'tears', 'lava_chicken', 'bounce', 'flurry'}
 SOURCE = '26.4-pre-1'
-NS = 'tfc_records'
+NS = 'tfc_disc'
 
 
 def song_names(client):
@@ -56,11 +56,14 @@ def extract(prism, out):
             info['description']['translate'] = f'jukebox_song.{NS}.{song}'
             info['sound_event'] = NS + ':' + event
             save_json(out / f'data/{NS}/jukebox_song/{song}.json', info)
+            # Older stacks can store the song key in their jukebox_playable component.
+            save_json(out / f'data/tfc_records/jukebox_song/{song}.json', info)
             definition = event_defs[event]
             for sound in definition['sounds']:
                 audio = 'sounds/' + sound['name'] + '.ogg'
-                save(arts / audio, asset(audio))
-                sound['name'] = NS + ':' + sound['name']
+                target = f'discs/{Path(sound["name"]).name}'
+                save(arts / f'sounds/{target}.ogg', asset(audio))
+                sound['name'] = f'{NS}:{target}'
             sounds[event] = definition
             save_json(arts / f'models/item/{item}.json', {'parent': 'minecraft:item/template_music_disc',
                       'textures': {'layer0': f'{NS}:item/{item}'}})
